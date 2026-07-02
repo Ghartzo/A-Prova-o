@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>A Provação</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:black;
+    color:white;
+    font-family:Arial,Helvetica,sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+
+}
+
+#container{
+
+    width:80%;
+    max-width:700px;
+
+}
+
+h2{
+
+    margin-bottom:40px;
+    font-size:30px;
+    line-height:45px;
+
+}
+
+button{
+
+    display:block;
+
+    width:100%;
+
+    margin:15px 0;
+
+    padding:18px;
+
+    background:black;
+
+    color:white;
+
+    border:1px solid white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:18px;
+
+}
+
+button:hover{
+
+    background:white;
+    color:black;
+
+}
+
+#mensagem{
+
+    margin-top:40px;
+
+    text-align:center;
+
+    font-size:35px;
+
+    color:red;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="container">
+
+<h2>
+
+9 - A garota mais bonita da escola, que você quer conversar há meses, finalmente te chama no Instagram na sexta à noite. Só que no mesmo horário, a Moçada já tinha combinado de entrar no Discord para jogar aquela partida decisiva que vocês estão planejando a semana toda.
+
+<br><br>
+
+Qual sua atitude?
+
+</h2>
+
+<button onclick="certo()">A - Entro no jogo com os moleques, deixo a mina no vácuo e respondo ela só no dia seguinte.</button>
+
+<button onclick="errado()">B - Minto para os moleques dizendo que minha internet caiu e vou dar atenção para a mina.</button>
+
+<button onclick="errado()">C - Tento jogar com os caras e responder a mina ao mesmo tempo, mesmo jogando mal e dropando a partida.</button>
+
+<button onclick="errado()">D - Falo no grupo que surgiu um imprevisto e sumo da call.</button>
+
+<div id="mensagem"></div>
+
+</div>
+
+<script>
+
+function certo(){
+
+    let pontos = Number(localStorage.getItem("pontos"));
+
+    pontos += 5;
+
+    localStorage.setItem("pontos", pontos);
+
+    setTimeout(function(){
+
+        window.location.href="fase10.html";
+
+    },500);
+
+}
+
+function errado(){
+
+    document.getElementById("mensagem").innerHTML="PATÉTICO.<br><br>Desista.";
+
+    setTimeout(function(){
+
+        window.location.href="fase10.html";
+
+    },1000);
+
+}
+
+</script>
+
+</body>
+
+</html>

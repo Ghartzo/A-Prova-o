@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>A Provação</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:black;
+    color:white;
+    font-family:Arial,Helvetica,sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+
+}
+
+#container{
+
+    width:80%;
+    max-width:700px;
+
+}
+
+h2{
+
+    margin-bottom:40px;
+    font-size:30px;
+    line-height:45px;
+
+}
+
+button{
+
+    display:block;
+
+    width:100%;
+
+    margin:15px 0;
+
+    padding:18px;
+
+    background:black;
+
+    color:white;
+
+    border:1px solid white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:18px;
+
+}
+
+button:hover{
+
+    background:white;
+    color:black;
+
+}
+
+#mensagem{
+
+    margin-top:40px;
+
+    text-align:center;
+
+    font-size:35px;
+
+    color:red;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="container">
+
+<h2>
+
+5 - Você descobre, sem querer e com 100% de certeza, que a namorada de um amigo do grupo está traindo ele ativamente.
+<br><br>
+O que você faz com essa informação?
+
+</h2>
+
+<button onclick="errado()">A - Fico quieto.</button>
+
+<button onclick="certo()">B - Chamo o meu amigo no privado na mesma hora, conto a verdade e mostro as provas.</button>
+
+<button onclick="errado()">C - Conto para o resto do grupo primeiro para ver o que a galera acha que deve fazer.</button>
+
+<button onclick="errado()">D - Mando uma mensagem anônima para ele para não me queimar com a menina.</button>
+
+<div id="mensagem"></div>
+
+</div>
+
+<script>
+
+function certo(){
+
+    let pontos = Number(localStorage.getItem("pontos"));
+
+    pontos += 5;
+
+    localStorage.setItem("pontos", pontos);
+
+    setTimeout(function(){
+
+        window.location.href="fase6.html";
+
+    },500);
+
+}
+
+function errado(){
+
+    document.getElementById("mensagem").innerHTML="PATÉTICO.<br><br>Desista.";
+
+    setTimeout(function(){
+
+        window.location.href="fase6.html";
+
+    },1000);
+
+}
+
+</script>
+
+</body>
+
+</html>
